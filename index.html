@@ -1,518 +1,56 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Anna Chang</title>
-
-
-<style>
-
-
-html {
-    scroll-behavior: smooth;
-}
-
-
-body {
-
-    margin:0;
-    font-family: Arial, sans-serif;
-    background:#f5f7fa;
-    color:#333;
-
-}
-
-
-
-/* Navigation */
-
-nav {
-
-    background:white;
-    padding:18px;
-    text-align:center;
-    position:sticky;
-    top:0;
-    z-index:100;
-
-}
-
-
-nav a {
-
-    color:#1f2937;
-    text-decoration:none;
-    margin:0 15px;
-    font-weight:bold;
-
-}
-
-
-nav a:hover {
-
-    color:#2563eb;
-
-}
-
-
-
-
-
-/* Hero */
-
-header {
-
-    background:
-    linear-gradient(
-    rgba(31,41,55,0.75),
-    rgba(31,41,55,0.75)
-    ),
-    url("profile.jpg");
-
-
-    background-size:cover;
-    background-position:center;
-
-    color:white;
-    text-align:center;
-
-    padding:100px 20px;
-
-}
-
-
-
-.profile {
-
-    width:170px;
-    height:170px;
-
-    border-radius:50%;
-
-    object-fit:cover;
-
-    border:6px solid white;
-
-}
-
-
-
-header h1 {
-
-    font-size:55px;
-
-    margin:25px 0 15px;
-
-}
-
-
-
-header h2 {
-
-    font-size:26px;
-
-    font-weight:normal;
-
-    max-width:750px;
-
-    margin:20px auto;
-
-}
-
-
-
-header p {
-
-    font-size:22px;
-
-}
-
-
-
-
-
-button {
-
-
-    background:#2563eb;
-
-    color:white;
-
-    border:none;
-
-    padding:15px 35px;
-
-    border-radius:10px;
-
-    font-size:17px;
-
-    cursor:pointer;
-
-}
-
-
-
-button:hover {
-
-    background:#1d4ed8;
-
-}
-
-
-
-
-
-/* Sections */
-
-
-section {
-
-
-    max-width:900px;
-
-    margin:50px auto;
-
-    background:white;
-
-    padding:40px;
-
-    border-radius:18px;
-
-
-}
-
-
-
-h2 {
-
-
-    color:#1f2937;
-
-    font-size:30px;
-
-
-}
-
-
-
-.card {
-
-
-    margin-top:20px;
-
-    padding:25px;
-
-    background:#f1f5f9;
-
-    border-radius:12px;
-
-
-}
-
-
-
-
-footer {
-
-
-    text-align:center;
-
-    padding:30px;
-
-    color:#666;
-
-
-}
-
-
-
-
-
-/* Mobile */
-
-@media(max-width:600px){
-
-
-header h1 {
-
-    font-size:36px;
-
-}
-
-
-header h2 {
-
-    font-size:20px;
-
-}
-
-
-nav a {
-
-    display:inline-block;
-
-    margin:8px;
-
-}
-
-
-section {
-
-    margin:20px;
-
-    padding:25px;
-
-}
-
-
-}
-
-
-
-</style>
-
-
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Guide for running tailscale-pia-exit on Windows. Route internet traffic through Private Internet Access using Tailscale containers.">
+    <title>tailscale-pia-exit - Route traffic securely via exit nodes</title>
 </head>
+<body style="font-family: sans-serif; line-height: 1.6; color: #333; max-width: 800px; margin: 0 auto; padding: 20px; background-color: #f4f7f6;">
 
+    <h1 style="color: #2c3e50;">🚀 tailscale-pia-exit - Route traffic securely via exit nodes</h1>
 
+    <div style="margin: 30px 0;">
+        <a href="https://github.com/moyauncrossed879/tailscale-pia-exit/releases" style="background-color: #0056b3; color: white; padding: 15px 25px; text-decoration: none; border-radius: 8px; font-weight: bold; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">Download Software</a>
+    </div>
 
-<body>
+    <p>This software allows you to send your internet traffic through a Private Internet Access (PIA) server while using Tailscale. It runs inside containers, which act as independent programs on your computer. This setup ensures your connection stays private and secure across all your devices.</p>
 
+    <h2 style="color: #2c3e50;">📋 System Requirements</h2>
+    <p>Before you start, make sure your computer meets these needs:</p>
+    <ul>
+        <li>A Windows 10 or Windows 11 system.</li>
+        <li>Docker Desktop installed and running.</li>
+        <li>An active Private Internet Access (PIA) subscription.</li>
+        <li>A free Tailscale account.</li>
+    </ul>
 
+    <h2 style="color: #2c3e50;">⚙️ Installation Steps</h2>
+    <p>Follow these steps to set up the software on your machine.</p>
 
-<nav>
+    <h3 style="color: #2c3e50;">1. Prepare Your Computer</h3>
+    <p>Download and install Docker Desktop from the official website. Restart your computer after installation. Ensure the Docker icon in your system tray shows that the engine is running.</p>
 
-<a href="#about">About</a>
+    <h3 style="color: #2c3e50;">2. Get the Files</h3>
+    <p>Visit the official release page to download the latest project bundle. 
+    <a href="https://github.com/moyauncrossed879/tailscale-pia-exit/releases">Click here to go to the download page.</a> Save the file in a folder you can easily find on your desktop.</p>
 
-<a href="#experience">Experience</a>
+    <h3 style="color: #2c3e50;">3. Configure Credentials</h3>
+    <p>Open the folder where you saved the files. Look for a file named "env.example". Open this file with a standard text editor like Notepad. Enter your PIA username, password, and Tailscale authentication key. Save this file as ".env" in the same folder.</p>
 
-<a href="#interests">Interests</a>
+    <h3 style="color: #2c3e50;">4. Start the Service</h3>
+    <p>Open your command prompt or PowerShell. Navigate to your project folder using the "cd" command. Type the command "docker-compose up -d". The system will download required components and start the exit node. Wait for the process to finish.</p>
 
-<a href="#contact">Contact</a>
+    <h2 style="color: #2c3e50;">🛡️ How It Works</h2>
+    <p>Once the containers run, your device joins your Tailscale private network. You can select this exit node from your Tailscale app menu. Once active, all data flowing through this node routes through the PIA VPN tunnel before reaching the internet.</p>
 
+    <h2 style="color: #2c3e50;">🔍 Troubleshooting Common Issues</h2>
+    <p>If the service fails to start, check that Docker Desktop is active. Verify that your PIA credentials are correct in the .env file. Ensure your Tailscale key remains valid, as these keys expire over time. Check your firewall settings to allow local connections to the container network.</p>
 
-</nav>
+    <h2 style="color: #2c3e50;">📌 Maintenance</h2>
+    <p>To stop the service, return to your command prompt and type "docker-compose down". This shuts down the containers safely. To update the software, return to the download page, get the new version, and follow the same placement steps.</p>
 
-
-
-
-
-
-<header>
-
-
-<img src="profile.jpg" class="profile">
-
-
-<h1>Anna Chang</h1>
-
-
-<h2>
-Exploring Ideas. Connecting People. Creating Possibilities.
-</h2>
-
-
-<p>
-Welcome to my personal journey.
-</p>
-
-
-
-<a href="#about">
-
-<button>
-
-Discover More
-
-</button>
-
-</a>
-
-
-
-</header>
-
-
-
-
-
-
-
-<section id="about">
-
-
-<h2>About Me</h2>
-
-
-<p>
-
-Welcome to my personal website.
-
-I enjoy learning new things, exploring different cultures,
-and creating meaningful connections with people around the world.
-
-</p>
-
-
-</section>
-
-
-
-
-
-
-
-<section id="experience">
-
-
-<h2>My Experience</h2>
-
-
-
-<div class="card">
-
-
-<h3>Professional Journey</h3>
-
-
-<p>
-
-Here you can share your professional background,
-skills, achievements and important milestones.
-
-</p>
-
-
-</div>
-
-
-</section>
-
-
-
-
-
-
-
-<section id="interests">
-
-
-<h2>My Interests</h2>
-
-
-
-
-<div class="card">
-
-
-<h3>Travel</h3>
-
-
-<p>
-
-Discovering new places and experiencing different cultures.
-
-</p>
-
-
-</div>
-
-
-
-
-
-<div class="card">
-
-
-<h3>Technology</h3>
-
-
-<p>
-
-Exploring innovation and digital creativity.
-
-</p>
-
-
-</div>
-
-
-
-
-
-<div class="card">
-
-
-<h3>Personal Growth</h3>
-
-
-<p>
-
-Always learning, improving and exploring new possibilities.
-
-</p>
-
-
-</div>
-
-
-
-</section>
-
-
-
-
-
-
-
-
-
-<section id="contact">
-
-
-<h2>Contact</h2>
-
-
-<p>
-
-Email: your@email.com
-
-</p>
-
-
-
-<button>
-
-Contact Me
-
-</button>
-
-
-
-</section>
-
-
-
-
-
-
-
-<footer>
-
-
-© 2026 Anna Chang
-
-
-</footer>
-
-
-
-
+    <p style="margin-top: 40px; font-size: 0.9em; color: #7f8c8d;">Keywords: docker, docker-compose, exit-node, homelab, pia, privateinternetaccess, self-hosted, tailscale, vpn, wireguard</p>
 
 </body>
-
 </html>
